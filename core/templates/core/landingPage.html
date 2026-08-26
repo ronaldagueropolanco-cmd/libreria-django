@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Libreria | Home
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/core/landingPage.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="landing-container">
+    <!-- Hero Section Principal -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <span class="badge-tag">Tu biblioteca digital</span>
+            <h1>Redescubre tu Pasión por la Lectura</h1>
+            <p>
+                Sumérgete en miles de historias, novedades y clásicos. Crea tu cuenta, guarda tus favoritos y gestiona tu biblioteca personal de forma sencilla.
+            </p>
+            <div class="hero-buttons">
+                <!-- Botón de Acceder / Redirección al Login -->
+                <a href="{% url 'login' %}" class="btn btn-primary">Acceder</a>
+                <a href="{% url 'login' %}" class="btn btn-outline">Explorar Catálogo</a>
+            </div>
+        </div>
+        <div class="hero-image-container">
+            <div class="image-wrapper">
+                <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=700&q=80" 
+                    alt="Biblioteca y libros">
+                <div class="image-caption">Nuestra Colección Curada</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Inferior: Lo Más Destacado -->
+    <section class="features-section">
+        <h2>Lo Más Destacado</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>Novedades Literarias</h3>
+                <p>Explora los títulos más recientes que acaban de llegar a nuestra estantería digital.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Préstamos y Favoritos</h3>
+                <p>Lleva un seguimiento organizado de los libros que vas leyendo y tus próximos objetivos.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Comunidad Activa</h3>
+                <p>Conéctate con otros lectores, comparte reseñas y encuentra recomendaciones personalizadas.</p>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Libreria{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/libreria/styles.css' %}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    {% block extra_css %}
+    {% endblock %}
+</head>
+<body>
+
+    <div class="container">
+        {% block navbar %}
+        <header class="header">
+            <h1>Libreria</h1>
+            <div class="navbar">
+                <nav>
+                    <ul class="menu">
+                        <li class="menu-items"><a href="{% url 'listaLibros' %}">Inicio</a></li>
+                        <li class="menu-items"><a href="{% url 'libros_modernos' %}">Libros Modernos</a></li>
+                        <li class="menu-items"><a href="{% url 'Ver_Carrito' %}">Carrito</a></li>
+                        <li class="menu-items"><a href="{% url 'crearLibros' %}">Crear libro</a></li>
+                        {% if user.is_authenticated %}
+                            <li class="menu-items"><a class="iniciar-sesion" href="{% url 'logout' %}">Cerrar sesión</a></li>
+                        {% else %}
+                            <li class="menu-items"><a class="iniciar-sesion" href="{% url 'registro' %}">Registrarse</a></li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        {% endblock %}
+
+        <div class="main">
+            {% block content %}
+            {% endblock %}
+        </div>
+
+        {% block footer %}
+        <footer class="footer">
+            <div class="footer-container">
+
+                <div class="footer-section footer-info">
+                    <h2 class="footer-title">Biblioteca</h2>
+                    <p class="footer-description">
+                        Un espacio para descubrir, aprender y disfrutar de los libros.
+                    </p>
+                </div>
+
+                <div class="footer-section footer-links">
+                    <h3 class="footer-heading">Enlaces</h3>
+                    <ul class="footer-list">
+                        <li class="footer-item">
+                            <a class="footer-link" href="#">Inicio</a>
+                        </li>
+                        <li class="footer-item">
+                            <a class="footer-link" href="#">Libros</a>
+                        </li>
+                        <li class="footer-item">
+                            <a class="footer-link" href="#">Autores</a>
+                        </li>
+                        <li class="footer-item">
+                            <a class="footer-link" href="#">Contacto</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-section footer-contact">
+                    <h3 class="footer-heading">Contacto</h3>
+                    <p class="footer-text">Email: biblioteca@email.com</p>
+                    <p class="footer-text">Teléfono: +1 000 000 0000</p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copyright">
+                    &copy; 2026 Biblioteca. Todos los derechos reservados.
+                </p>
+            </div>
+
+        </footer>
+        {% endblock %}
+
+    </div>
+</body>
+</html>

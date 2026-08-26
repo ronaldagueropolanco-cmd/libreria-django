@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Libreria | Libros Modernos
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/libreria/librosModernos.css' %}">
+{% endblock %}
+
+
+{% block content %}
+<div class="catalogo-container">
+    <h2>Catálogo de Libros</h2>
+
+    <div class="libros-grid">
+        {% for libro in context %}
+            <div class="libro-card">
+                <div class="libro-info">
+                    <h3>{{ libro.titulo }}</h3>
+                    <p class="autor">Autor: {{ libro.autor }}</p>
+                    <p class="precio">${{ libro.precio }}</p>
+                </div>
+                
+                <div class="libro-acciones">
+                    <!-- Enlace para agregar al carrito usando el id del libro -->
+                    <a href="{% url 'Agregar_Al_Carrito' libro.id %}" class="btn-agregar">Añadir al carrito</a>
+                </div>
+            </div>
+        {% empty %}
+            <p class="no-libros">No hay libros disponibles en este momento.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

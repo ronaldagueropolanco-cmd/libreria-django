@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Libreria | Carrito
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/usuarios/carrito.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="carrito-container">
+    <h2>Tu Carrito de Compras</h2>
+
+    {% if libros %}
+        <div class="carrito-grid">
+            {% for libro in libros %}
+                <div class="libro-card">
+                    <div class="libro-info">
+                        <h3>{{ libro.titulo }}</h3>
+                        <p class="autor">Por: {{ libro.autor }}</p>
+                        <p class="precio">${{ libro.precio }}</p>
+                        
+                        <!-- Botón para eliminar o acciones futuras -->
+                        <a href="{% url 'eliminar_libro' libro.id %}" class="btn-eliminar">Eliminar</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="carrito-resumen">
+            <h3>Resumen del carrito</h3>
+            <p>Total de libros: <strong>{{ libros|length }}</strong></p>
+            <button class="btn-checkout">Proceder al pago</button>
+        </div>
+
+    {% else %}
+        <div class="carrito-vacio">
+            <p>Tu carrito está vacío.</p>
+            <a href="{% url 'listaLibros' %}" class="btn-volver">Ver libros disponibles</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

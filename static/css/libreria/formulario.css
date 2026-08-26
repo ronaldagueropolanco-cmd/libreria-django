@@ -1,0 +1,137 @@
+/* Estilos generales de la página */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    margin: 0;
+    padding: 20px; /* Añadimos padding para que en pantallas pequeñas no pegue al borde */
+    display: flex;
+    flex-direction: column;      /* CAMBIO CLAVE: Apila los elementos de arriba a abajo */
+    align-items: center;         /* Centra horizontalmente todo el contenido */
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* Boton de volver */
+.volver-form {
+    display: inline-block;
+    padding: 10px 15px;
+    color: #1E3A8A;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 15px;         /* Espacio separador entre el enlace y el formulario */
+    width: 100%;
+    max-width: 500px;            /* Para que coincida exactamente con el ancho máximo del formulario */
+    box-sizing: border-box;
+    font-weight: 600;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.volver-form:hover {
+    background-color: #1E3A8A;
+    color: #FFFFFF;
+}
+
+/* Contenedor principal del formulario */
+.form-libro {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 500px;
+    box-sizing: border-box;
+}
+
+/* Grupo de cada campo */
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Etiquetas (Labels) */
+.form-group label {
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333333;
+    font-size: 0.95rem;
+}
+
+/* Contenedor relativo para el input y el icono */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Iconos de FontAwesome */
+.input-wrapper i {
+    position: absolute;
+    left: 15px;
+    color: #a0aec0;
+    font-size: 1.1rem;
+    pointer-events: none; /* Para que el clic atraviese el icono */
+    transition: color 0.3s ease;
+}
+
+/* Campos de entrada (inputs, selects, textareas) */
+.input-wrapper input,
+.input-wrapper select,
+.input-wrapper textarea {
+    width: 100%;
+    padding: 12px 15px 12px 45px; /* Espacio a la izquierda para el icono */
+    border: 1px solid #cbd5e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: #2d3748;
+    background-color: #fff;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+/* Ajustes especiales para Textarea */
+.input-wrapper textarea {
+    resize: vertical;
+    min-height: 110px;
+    padding-top: 12px;
+}
+
+/* Efecto Focus (Cuando el usuario selecciona un campo) */
+.input-wrapper input:focus,
+.input-wrapper select:focus,
+.input-wrapper textarea:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* Cambiar color del icono al hacer enfoque en el input */
+.input-wrapper input:focus + i,
+.input-wrapper select:focus + i,
+.input-wrapper textarea:focus + i {
+    color: #4f46e5;
+}
+
+/* Estilo para el botón de enviar */
+.form-libro button[type="submit"] {
+    width: 100%;
+    background-color: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    margin-top: 10px;
+}
+
+/* Efecto hover y active en el botón */
+.form-libro button[type="submit"]:hover {
+    background-color: #4338ca;
+}
+
+.form-libro button[type="submit"]:active {
+    transform: scale(0.98);
+}

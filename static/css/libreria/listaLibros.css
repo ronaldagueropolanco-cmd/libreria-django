@@ -1,0 +1,188 @@
+/* =========================
+   SECCIÓN DE LIBROS
+========================= */
+
+.section {
+    width: 100%;
+}
+
+
+/* =========================
+   ENCABEZADO DE LA SECCIÓN
+========================= */
+
+.header-section {
+    margin-bottom: 35px;
+}
+
+.header-section h2 {
+    font-size: 30px;
+    color: #1F2937;
+    margin-bottom: 8px;
+}
+
+.header-section p {
+    color: #6B7280;
+    font-size: 16px;
+}
+
+
+/* =========================
+   GRID DE LIBROS
+========================= */
+
+.books-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+
+/* =========================
+   TARJETA
+========================= */
+
+.book-card {
+    background-color: #FFFFFF;
+
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================
+   IMAGEN
+========================= */
+
+.book-image {
+    width: 100%;
+    height: 280px;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+/* =========================
+   CONTENIDO
+========================= */
+
+.book-content {
+    padding: 20px;
+}
+
+.book-title {
+    color: #1F2937;
+    font-size: 20px;
+
+    margin-bottom: 10px;
+}
+
+.book-price {
+    color: #2563EB;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    margin-bottom: 18px;
+}
+
+
+/* =========================
+   BOTÓN
+========================= */
+
+.book-button {
+    display: inline-block;
+
+    background-color: #2563EB;
+    color: #FFFFFF;
+
+    text-decoration: none;
+
+    padding: 10px 16px;
+
+    border-radius: 6px;
+
+    transition: background-color 0.3s ease;
+}
+
+.book-button:hover {
+    background-color: #1E3A8A;
+}
+
+.btn-danger {
+    background-color: rgb(232, 33, 33);
+    margin-top: 10px;
+}
+
+.btn-danger:hover {
+    background-color: rgb(123, 16, 16);
+}
+
+/* =========================
+   SIN LIBROS
+========================= */
+
+.empty-books {
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #E5E7EB;
+
+    border-radius: 10px;
+
+    padding: 50px 20px;
+}
+
+.empty-books h3 {
+    color: #1F2937;
+    margin-bottom: 10px;
+}
+
+.empty-books p {
+    color: #6B7280;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .books-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .books-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header-section h2 {
+        font-size: 25px;
+    }
+}

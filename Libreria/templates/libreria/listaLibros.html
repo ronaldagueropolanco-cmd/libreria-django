@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} Libreria | Lista libros {% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/libreria/listaLibros.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="header-section">
+        <h2>Lista de Libros</h2>
+        <p>Todos los libros que te puedas imaginar.</p>
+    </div>
+
+    <div class="books-grid">
+        {% for libro in libros %}
+            <article class="book-card">
+                {% if libro.imagen %}
+                    <img class="book-image" src="{{ libro.imagen.url }}" alt="{{ libro.titulo }}">
+                {% endif %}
+
+                <div class="book-content">
+                    <h3 class="book-title">{{ libro.titulo }}</h3>
+                    <p class="book-price">${{ libro.precio }}</p>
+                    {% if libro.genero %}
+                        <p class="book=price">{{ libro.genero.tipoGenero }}</p>
+                    {% endif %}
+
+                    <a href="{% url 'detalleLibros' libro.id %}" class="book-button">Ver libro</a>
+                    <a href="{% url 'editarLibro' libro.id %}" class="book-button">Editar Libro</a>
+                    <a href="{% url 'eliminarLibro' libro.id %}" class="book-button btn-danger">Eliminar Libro</a>
+                </div>
+            </article>
+        {% empty %}
+            <div class="empty-books">
+                <h3>No hay libros disponibles</h3>
+                <p>Actualmente no tenemos libros registrados.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

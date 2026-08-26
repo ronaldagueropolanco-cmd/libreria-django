@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Librería | Iniciar Sesión
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/usuarios/login.css' %}">
+{% endblock %}
+
+<!-- Ocultamos el navbar y el footer en esta vista -->
+{% block navbar %}{% endblock %}
+
+{% block content %}
+<div class="main-container">
+    <div class="form-card">
+        <h2>Iniciar Sesión</h2>
+        <p class="form-subtitle">Bienvenido de nuevo a tu librería</p>
+
+        <!-- Mostrar errores globales si las credenciales son incorrectas -->
+        {% if form.non_field_errors %}
+            <div class="alert-error">
+                {% for error in form.non_field_errors %}
+                    <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="post" class="form-libro">
+            {% csrf_token %}
+
+            <!-- Username -->
+            <div class="form-group">
+                {{ form.username.label_tag }}
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-user"></i>
+                    {{ form.username }}
+                </div>
+                {% for error in form.username.errors %}<span class="error-msg">{{ error }}</span>{% endfor %}
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                {{ form.password.label_tag }}
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-lock"></i>
+                    {{ form.password }}
+                </div>
+                {% for error in form.password.errors %}<span class="error-msg">{{ error }}</span>{% endfor %}
+            </div>
+
+            <button type="submit" class="btn-submit">Entrar</button>
+        </form>
+
+        <!-- Enlace para redirigir si no tiene cuenta -->
+        <div class="auth-redirect">
+            <p>¿No tienes una cuenta? <a href="{% url 'registro' %}">Regístrate aquí</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block footer %}{% endblock %}
